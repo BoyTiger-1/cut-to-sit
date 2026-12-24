@@ -1,1 +1,50 @@
-{"shop90":0,"sens":{"n":10,"rows":[{"name":"As used","back":0,"front":0,"leg":0}]}}
+{
+ "shop90": 5.9,
+ "sens": {
+  "n": 10,
+  "rows": [
+   {
+    "name": "As used",
+    "back": 7.6,
+    "front": 2,
+    "leg": 5.5
+   },
+   {
+    "name": "Slippery cloth",
+    "back": 8.1,
+    "front": 2.1,
+    "leg": 6
+   },
+   {
+    "name": "Grippy cloth",
+    "back": 7.9,
+    "front": 2.1,
+    "leg": 5.8
+   },
+   {
+    "name": "Cloth twice as heavy",
+    "back": 7.9,
+    "front": 2.2,
+    "leg": 3.5
+   },
+   {
+    "name": "Loose waistband",
+    "back": 7.9,
+    "front": 2.2,
+    "leg": 4.3
+   },
+   {
+    "name": "Tight waistband",
+    "back": 8.2,
+    "front": 2.1,
+    "leg": 5.7
+   },
+   {
+    "name": "Finer time steps",
+    "back": 7.7,
+    "front": 1.9,
+    "leg": 7
+   }
+  ]
+ }
+}
