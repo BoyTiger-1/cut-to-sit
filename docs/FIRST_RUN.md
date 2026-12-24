@@ -17,6 +17,8 @@ We walked through the built app as someone who had never seen it, at 1440 and at
 | Cloth, 390 | The form ran off the side | Fixed, and the browser test now checks every page for it |
 | Everywhere, 390 | The header took three rows | Two rows, with long names shortened |
 
+| Everywhere | Nowhere to ask a question or see where the data is kept | A Help page, and a footer on every page with evidence, privacy and skin safety |
+
 ## Time to a first result
 
 The home page shows the back slipping by itself in the first few seconds, and one tap swaps to the seated cut. "Example" on the rail opens a finished set of numbers in the fitting room, so nobody has to measure anything to see what the app does.

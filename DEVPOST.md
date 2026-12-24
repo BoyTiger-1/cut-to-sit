@@ -20,7 +20,7 @@ You take five measurements, all of them sitting down. The app asks for whichever
 - **Pattern.** Full-size paper pieces with seams and hems added, for A4, US Letter, a copy shop or a cutting machine. Side zips, a zip inside the leg, pockets on the thigh, or one shorter leg.
 - **Cloth.** How much to buy, with every piece laid out. It also tells you whether that old curtain is big enough.
 - **Sew.** Nine steps, each drawn from your own pieces.
-- **Wear.** After an hour in the chair, say what is still wrong and get version two. A calendar reminder says when to measure again.
+- **Wear.** After an hour in the chair, say what is still wrong and get version two. A calendar reminder says when to measure again, and a one-page fitting record prints for a tailor or therapist.
 - **Fix a pair.** For trousers you already own: a printed wedge for the back and a fold for the front.
 
 It works offline after the first visit. Nothing you type leaves the device.
