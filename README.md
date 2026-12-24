@@ -4,7 +4,7 @@ Trousers cut for people who use a wheelchair, from five measurements taken sitti
 
 ![The home page: a dressmaker's dummy sitting in a wheelchair on a denim ground](docs/01-home.png)
 
-Ordinary trousers are drafted for standing. Sit in them all day and the back slides down while the front bunches up. Cut to Sit measures the seated body, drafts a pattern for it, tries it on in a cloth simulation, prints it full size, plans the cloth, walks you through sewing, and corrects the next version from how the first one wore. It can also repair a pair you already own.
+Ordinary trousers are drafted for standing. Sit in them all day and the back slides down while the front bunches up. Cut to Sit measures the seated body, drafts a pattern for it, tries it on in a cloth simulation, prints it full size, plans the cloth and lists what to buy, walks you through sewing, and corrects the next version from how the first one wore. It can also repair a pair you already own.
 
 It's a static site. No account, no server, nothing uploaded, and it works offline after the first visit.
 

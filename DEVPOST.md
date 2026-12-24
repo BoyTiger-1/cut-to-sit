@@ -18,7 +18,7 @@ You take five measurements, all of them sitting down. The app asks for whichever
 - **Measure.** Slide a tape on the screen or type. If a number looks like inches, or doesn't fit with the others, it says so.
 - **Try on.** The app sews a shop pair and a seated pair in the computer, puts both on a body with those measurements, and sits it down. You watch the back slip, then watch the recut one.
 - **Pattern.** Full-size paper pieces with seams and hems added, for A4, US Letter, a copy shop or a cutting machine. Side zips, a zip inside the leg, pockets on the thigh, or one shorter leg.
-- **Cloth.** How much to buy, with every piece laid out. It also tells you whether that old curtain is big enough.
+- **Cloth.** How much to buy, with every piece laid out. It also tells you whether that old curtain is big enough. A shopping list beside the layout adds the elastic, zips and thread each pattern needs, and it prints with the layout or copies into a message.
 - **Sew.** Nine steps, each drawn from your own pieces.
 - **Wear.** After an hour in the chair, say what is still wrong and get version two. A calendar reminder says when to measure again, and a one-page fitting record prints for a tailor or therapist.
 - **Fix a pair.** For trousers you already own: a printed wedge for the back and a fold for the front.
