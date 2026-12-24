@@ -1,0 +1,1 @@
+var e=null,t=0;function n(n,i){r();let a=++t;return e=new Worker(new URL(new URL(`worker-4kK8QIT9.js`,import.meta.url).href,``+import.meta.url),{type:`module`}),e.onmessage=({data:e})=>{e.id===a&&i(e)},e.onerror=()=>i({error:`The page could not finish the sum on this device.`}),e.postMessage({...n,id:a}),r}function r(){e?.terminate(),e=null}export{r as n,n as t};
