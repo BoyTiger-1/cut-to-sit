@@ -1,0 +1,7 @@
+import { makeBody } from './core/body.js'; import { draft } from './core/draft.js'; import { drape } from './core/drape.js'; import { solveCut } from './core/fit.js'; import { layout, folded } from './core/lay.js';
+const slim = r => ({ rest: r.rest, lift: r.lift, free: r.free });
+onmessage = ({ data: m }) => { const send = (o, t = []) => postMessage({ id: m.id, ...o }, t); try {
+  if (m.job === 'try') { let last = 0; const total = m.solve ? 8 : 2; let done = 0; const cloth = (cut, tag) => { const r = drape(makeBody(m.d), draft(m.d, { ...m.o, cut }), { sample: m.sample || 6, onframe: (f, n) => { const p = (done + f / n) / total; if (p - last > .02) { last = p; send({ p }); } } }); done++; const F = r.frames.map(f => ({ angle: f.angle, phase: f.phase, x: f.x })); send({ part: tag, frames: F, sum: slim(r), cut }, F.map(f => f.x.buffer)); return r; };
+    cloth(null, 'shop'); let cut = m.cut; if (m.solve) { const s = solveCut(m.d, m.o, 5, m.cut, () => { done++; send({ p: done / total }); }); cut = s.cut; done = total - 1; send({ solved: s.cm, cost: s.cost, cut }); } cloth(cut, 'seat'); send({ done: 1 }); }
+  if (m.job === 'lay') { const best = layout(m.polys, m.width, { oneWay: m.oneWay, tries: 4000, ms: m.ms || 2200, onprogress: p => send({ p }) }), fold = m.singles ? folded(m.singles, m.width, { oneWay: m.oneWay, tries: 1500, ms: 900 }) : null; send({ done: 1, best, fold: fold && fold.length }); }
+} catch (e) { send({ error: String(e?.message || e) }); } };

@@ -1,0 +1,166 @@
+{
+ "hidden": [
+  {
+   "k": "hip",
+   "miss": 1.38,
+   "average": 4.73,
+   "in80": 0.81
+  },
+  {
+   "k": "rise",
+   "miss": 1.03,
+   "average": 1.4,
+   "in80": 0.79
+  },
+  {
+   "k": "crotchLoop",
+   "miss": 1.88,
+   "average": 2.95,
+   "in80": 0.82
+  },
+  {
+   "k": "crotchBack",
+   "miss": 1.64,
+   "average": 1.88,
+   "in80": 0.82
+  },
+  {
+   "k": "buttockDepth",
+   "miss": 0.68,
+   "average": 1.68,
+   "in80": 0.8
+  },
+  {
+   "k": "waistDepth",
+   "miss": 0.67,
+   "average": 2.36,
+   "in80": 0.8
+  },
+  {
+   "k": "hipBreadth",
+   "miss": 0.71,
+   "average": 1.55,
+   "in80": 0.83
+  }
+ ],
+ "firstOrder": [
+  "buttockKnee",
+  "thigh",
+  "sitRise",
+  "kneeHeight",
+  "waist",
+  "lowThigh",
+  "hipBreadthSit",
+  "thighClear",
+  "ankle",
+  "calf"
+ ],
+ "order": {
+  "best": [
+   5.7,
+   4.79,
+   3.8,
+   3.37,
+   2.84,
+   2.65,
+   2.61,
+   2.59,
+   2.57,
+   2.55,
+   2.54
+  ],
+  "top": [
+   5.7,
+   4.8,
+   4.33,
+   3.86,
+   3.77,
+   3.72,
+   3.7,
+   3.09,
+   2.58,
+   2.55,
+   2.54
+  ],
+  "random": [
+   5.7,
+   5.03,
+   4.27,
+   3.88,
+   3.61,
+   3.44,
+   3.24,
+   2.99,
+   2.87,
+   2.71,
+   2.54
+  ]
+ },
+ "slips": [
+  {
+   "k": "inches typed as centimetres",
+   "caught": 1,
+   "n": 601
+  },
+  {
+   "k": "two digits swapped",
+   "caught": 0.95,
+   "n": 559
+  },
+  {
+   "k": "10 cm out",
+   "caught": 0.86,
+   "n": 601
+  },
+  {
+   "k": "5 cm out",
+   "caught": 0.38,
+   "n": 601
+  }
+ ],
+ "falseAlarm": 0.03,
+ "thin": {
+  "n": 606,
+  "rows": [
+   {
+    "k": "hip",
+    "miss": 1.31,
+    "in80": 0.78
+   },
+   {
+    "k": "rise",
+    "miss": 1.09,
+    "in80": 0.79
+   },
+   {
+    "k": "crotchLoop",
+    "miss": 2.03,
+    "in80": 0.75
+   },
+   {
+    "k": "crotchBack",
+    "miss": 1.77,
+    "in80": 0.77
+   },
+   {
+    "k": "buttockDepth",
+    "miss": 0.83,
+    "in80": 0.71
+   },
+   {
+    "k": "waistDepth",
+    "miss": 0.82,
+    "in80": 0.68
+   },
+   {
+    "k": "hipBreadth",
+    "miss": 0.67,
+    "in80": 0.82
+   }
+  ]
+ },
+ "n": {
+  "train": 4866,
+  "test": 601
+ }
+}

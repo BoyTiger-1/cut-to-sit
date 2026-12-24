@@ -1,0 +1,22 @@
+import '@fontsource/caprasimo/latin-400.css'; import '@fontsource-variable/instrument-sans/wght.css'; import './style.css'; import './pages.css';
+import { installTextures } from './ui/textures.js'; import { $, $$, esc, toast } from './ui/dom.js'; import { S, current, nextStep, onChange, undo, unpack, change, ready } from './store.js';
+installTextures();
+const pages = { '': () => import('./pages/home.js'), people: () => import('./pages/people.js'), measure: () => import('./pages/measure.js'), try: () => import('./pages/try.js'), pattern: () => import('./pages/pattern.js'), cloth: () => import('./pages/cloth.js'), sew: () => import('./pages/sew.js'), wear: () => import('./pages/wear.js'), fix: () => import('./pages/fix.js'), proof: () => import('./pages/proof.js') };
+export const STOPS = [['people', 'People'], ['measure', 'Measure'], ['try', 'Try on'], ['pattern', 'Pattern'], ['cloth', 'Cloth'], ['sew', 'Sew'], ['wear', 'Wear']], NEEDS = new Set(['try', 'pattern', 'cloth', 'sew', 'wear']);
+let leave = null, turn = 0;
+function chrome(r) {
+  const p = current(); $('#top').innerHTML = `<a class="label" href="#/" aria-label="Cut to Sit, home"><b>Cut to Sit</b></a><div class="tags">${p && r && !['people', 'fix', 'proof'].includes(r) ? `<a class="tag" href="#/people" aria-label="Working on ${esc(p.name)}. Change person"><i style="background-image:var(--cloth-${p.colour})"></i>${esc(p.name)}</a>` : ''}<a class="tag plain" href="#/fix">Fix a pair</a><a class="tag plain" href="#/proof">Does it work?</a></div>`;
+  const i = STOPS.findIndex(s => s[0] === r); $('#tape').innerHTML = `<ol>${STOPS.map(([k, t], n) => { const off = NEEDS.has(k) && !(p && ready(p)); return `<li><a href="#/${k}"${k === r ? ' aria-current="page"' : ''}${off ? ' class="off"' : ''}><b aria-hidden="true">${n + 1}</b><span>${t}</span></a></li>`; }).join('')}</ol>`; const on = $('#tape [aria-current]'); if (on) { on.scrollIntoView({ block: 'nearest', inline: 'center' }); } $('#tape').classList.toggle('none', i < 0);
+}
+async function route() {
+  const [r0, q = ''] = location.hash.replace(/^#\/?/, '').split('?'), r = r0 in pages ? r0 : '', my = ++turn, query = new URLSearchParams(q);
+  if (query.has('p')) { try { const p = unpack(query.get('p')); change(s => { s.people.push(p); s.current = p.id; }); toast(`${p.name} is on your rail.`); history.replaceState(null, '', '#/' + r); } catch { toast('That link is broken. Ask for it again.'); history.replaceState(null, '', '#/people'); return route(); } }
+  if (NEEDS.has(r) && !(current() && ready(current()))) { const m = $('#main'); leave?.(); leave = null; chrome(r); document.body.dataset.page = 'need'; const p = current(); m.dataset.ready = r; m.innerHTML = `<section class="need"><div class="tissue"><h1>${p ? `${esc(p.name)} needs ${nextStep(p).t.replace(' to measure', '').toLowerCase()}.` : 'Nobody on the rail yet.'}</h1><p>${p ? 'Five measurements are enough to cut from. Each one takes about a minute, sitting down.' : 'Add the person you are sewing for, or borrow our example.'}</p><p class="acts"><a class="patch" href="#/${p ? 'measure' : 'people'}">${p ? 'Carry on measuring' : 'Add someone'}</a></p></div></section>`; m.focus({ preventScroll: true }); return; }
+  const mod = await pages[r](); if (my !== turn) return; const run = () => { leave?.(); leave = null; const m = $('#main'); m.innerHTML = ''; delete m.dataset.ready; document.body.dataset.page = r || 'home'; chrome(r); scrollTo(0, 0); const out = mod.default(m, query); leave = typeof out === 'function' ? out : null; m.dataset.ready = r || 'home'; m.focus({ preventScroll: true }); };
+  document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches ? document.startViewTransition(run) : run();
+}
+export const refresh = () => chrome(location.hash.replace(/^#\/?/, '').split('?')[0]);
+onChange(failed => { refresh(); if (failed) toast('This browser is not letting us save. Copy a link to keep your work.'); });
+addEventListener('hashchange', route); addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) { e.preventDefault(); if (undo()) { route(); toast('Undone.'); } } });
+document.fonts.load('100px Caprasimo').finally(route); window.__cts = { S };
+if ('serviceWorker' in navigator && import.meta.env.PROD) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

@@ -1,0 +1,25 @@
+// People and their trousers, kept in this browser only. Every change is saved at once, and the last thirty can be undone.
+import model from './data/body-model.json'; import { guess } from './core/guess.js'; import { predictCut } from './core/cut.js'; import { makePieces } from './core/pieces.js';
+const KEY = 'cut-to-sit', load = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s?.v === 1 && Array.isArray(s.people)) return s; } catch {} return { v: 1, people: [], current: null, unit: 'cm', cloth: 140 }; };
+export const S = load(), undoStack = []; let saveFailed = false; const subs = new Set();
+export const onChange = f => { subs.add(f); return () => subs.delete(f); };
+export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); saveFailed = false; } catch { saveFailed = true; } subs.forEach(f => f(saveFailed)); };
+export const change = f => { undoStack.push(JSON.stringify({ people: S.people, current: S.current })); if (undoStack.length > 30) undoStack.shift(); f(S); save(); };
+export const undo = () => { const u = undoStack.pop(); if (u) { Object.assign(S, JSON.parse(u)); save(); } return !!u; };
+export const uid = () => Math.random().toString(36).slice(2, 8);
+export const newPerson = (name, extra = {}) => ({ id: uid(), name, given: {}, skipped: [], shape: 'either', coarse: 0, opt: { ease: 'regular', leg: 'straight', opening: 'pull', pocket: true, shortL: 0, shortR: 0 }, colour: ['marigold', 'denim', 'brick', 'moss', 'plum', 'ash'][S.people.length % 6], adj: { back: 0, front: 0, leg: 0 }, steps: [], log: [], made: Date.now(), ...extra });
+export const current = () => S.people.find(p => p.id === S.current) || S.people[0] || null;
+export const EXAMPLE = { waist: 91, sitRise: 25, thigh: 62, buttockKnee: 63, kneeHeight: 56 };
+export const ASK = ['waist', 'sitRise', 'thigh', 'buttockKnee', 'kneeHeight', 'lowThigh', 'hipBreadthSit', 'thighClear', 'calf', 'ankle', 'hip'];
+export const ENOUGH = 5, count = p => Object.keys(p.given).length, ready = p => count(p) >= ENOUGH;
+const memo = new Map();
+// Everything worked out from one person's numbers: the filled-in body, the cut, and the pieces.
+export function work(p) { const key = JSON.stringify([p.given, p.shape, p.coarse, p.opt, p.adj, p.cut]); if (memo.has(key)) return memo.get(key); const g = guess(model, p.given, { shape: p.shape, coarse: p.coarse }), d = { ...g.value }; for (const k in p.given) if (k in d && p.coarse === 0) d[k] = .75 * p.given[k] + .25 * d[k]; const cut = predictCut(d, p.adj, p.cut), m = makePieces(d, p.opt, cut), o = { d, sd: g.sd, w: g.w, cut, ...m }; memo.set(key, o); if (memo.size > 40) memo.delete(memo.keys().next().value); return o; }
+export const model_ = model;
+export const nextStep = p => !ready(p) ? { r: 'measure', t: count(p) ? `${ENOUGH - count(p)} more to measure` : 'Take five measurements' } : !p.tried ? { r: 'try', t: 'Try them on' } : !p.printed ? { r: 'pattern', t: 'Print the pattern' } : !p.laid ? { r: 'cloth', t: 'Work out the cloth' } : p.steps.length < 9 ? { r: 'sew', t: p.steps.length ? `Sew step ${p.steps.length + 1}` : 'Start sewing' } : { r: 'wear', t: p.log.length ? 'Check how they wear' : 'First fitting' };
+const b64 = s => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), un = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
+export const pack = p => b64(JSON.stringify([p.name, p.given, p.shape, p.coarse, p.opt, p.colour, p.adj]));
+export function unpack(s) { const a = JSON.parse(un(s)); if (!Array.isArray(a) || typeof a[0] !== 'string') throw 0; return cleanPerson({ name: a[0], given: a[1], shape: a[2], coarse: a[3], opt: a[4], colour: a[5], adj: a[6] }); }
+const RANGE = { waist: [40, 200], sitRise: [10, 45], thigh: [25, 110], buttockKnee: [30, 85], kneeHeight: [25, 75], lowThigh: [18, 80], hipBreadthSit: [20, 75], thighClear: [6, 32], calf: [15, 70], ankle: [12, 45], hip: [55, 210], weight: [20, 250], stature: [100, 230] };
+export const range = k => RANGE[k];
+export function cleanPerson(o) { const p = newPerson(String(o.name || 'No name').slice(0, 40)), n = (v, a, b, d) => Number.isFinite(+v) && v !== null && v !== '' ? Math.min(b, Math.max(a, +v)) : d, pick = (v, l, d) => l.includes(v) ? v : d; for (const k in RANGE) { const v = o.given?.[k]; if (Number.isFinite(v) && v >= RANGE[k][0] && v <= RANGE[k][1]) p.given[k] = v; } p.shape = pick(o.shape, ['either', 'M', 'F'], 'either'); p.coarse = n(o.coarse, 0, 2, 0); const q = o.opt || {}; p.opt = { ease: pick(q.ease, ['close', 'regular', 'roomy'], 'regular'), leg: pick(q.leg, ['tapered', 'straight', 'wide'], 'straight'), opening: pick(q.opening, ['pull', 'side', 'inseam'], 'pull'), pocket: q.pocket !== false, shortL: n(q.shortL, 0, 70, 0), shortR: n(q.shortR, 0, 70, 0) }; if (['marigold', 'denim', 'brick', 'moss', 'plum', 'ash'].includes(o.colour)) p.colour = o.colour; for (const k of ['back', 'front', 'leg']) p.adj[k] = n(o.adj?.[k], -10, 12, 0); return p; }
